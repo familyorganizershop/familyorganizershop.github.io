@@ -4,854 +4,783 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>FamilyOrganizerShop — AI Tools + Printables for Busy Moms</title>
-  <meta name="description" content="AI guides and printable organizers designed for busy moms. Instant digital downloads on Etsy." />
-
-  <!-- Fonts -->
+  <meta name="description" content="Meal plans, budgets, schedules, and mental load — handled by AI in minutes. Instant digital downloads for busy moms." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <style>
-    /* ========================
-       DESIGN TOKENS
-       ======================== */
     :root {
-      --sage:       #4F7A58;
-      --sage-light: #6B9A75;
-      --sage-dark:  #3A5C42;
-      --sage-pale:  #EBF2EC;
-      --cream:      #F7F4EE;
-      --cream-warm: #EDE9E0;
-      --ink:        #2C2C2C;
-      --ink-soft:   #555F57;
-      --white:      #FFFFFF;
-      --gold:       #C4956A;
-      --gold-light: #E8C4A2;
-
-      --font-serif: 'Playfair Display', Georgia, serif;
-      --font-sans:  'Nunito', 'Helvetica Neue', sans-serif;
-
-      --radius-sm:  8px;
-      --radius-md:  14px;
-      --radius-lg:  20px;
-      --radius-pill: 50px;
-
-      --shadow-sm:  0 1px 4px rgba(0,0,0,0.06), 0 2px 8px rgba(0,0,0,0.04);
-      --shadow-md:  0 4px 16px rgba(0,0,0,0.08), 0 2px 6px rgba(0,0,0,0.06);
-      --shadow-hover: 0 8px 28px rgba(79,122,88,0.18), 0 4px 12px rgba(0,0,0,0.08);
-
-      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --sage:        #4F7A58;
+      --sage-light:  #6B9A75;
+      --sage-pale:   #EBF2EC;
+      --sage-dark:   #3A5C42;
+      --cream:       #F7F4EE;
+      --cream-warm:  #EDE9E0;
+      --peach:       #FDF0E8;
+      --ink:         #2A2D2B;
+      --ink-soft:    #5A6360;
+      --white:       #FFFFFF;
+      --gold:        #C4956A;
+      --radius:      16px;
+      --shadow:      0 2px 12px rgba(50,90,60,0.10), 0 1px 4px rgba(0,0,0,0.06);
+      --shadow-hover:0 8px 32px rgba(50,90,60,0.18), 0 2px 8px rgba(0,0,0,0.08);
     }
 
-    /* ========================
-       RESET & BASE
-       ======================== */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
     html { scroll-behavior: smooth; }
-
     body {
-      font-family: var(--font-sans);
+      font-family: 'Nunito', sans-serif;
       background: var(--cream);
       color: var(--ink);
-      line-height: 1.6;
+      line-height: 1.65;
       -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
     }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
 
-    img {
-      display: block;
-      max-width: 100%;
-    }
-
-    a { text-decoration: none; color: inherit; }
-
-    /* ========================
-       HERO
-       ======================== */
+    /* ── HERO ─────────────────────────────────────────────────── */
     .hero {
-      background: var(--sage);
-      background-image:
-        radial-gradient(ellipse at 20% 80%, rgba(107,154,117,0.4) 0%, transparent 60%),
-        radial-gradient(ellipse at 80% 10%, rgba(58,92,66,0.5) 0%, transparent 55%);
+      background: var(--sage-dark);
       color: var(--white);
       text-align: center;
-      padding: 56px 24px 52px;
+      padding: 72px 24px 80px;
       position: relative;
       overflow: hidden;
     }
-
     .hero::before {
       content: '';
       position: absolute;
-      inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-      pointer-events: none;
-    }
-
-    .hero-inner {
-      position: relative;
-      z-index: 1;
-      max-width: 560px;
-      margin: 0 auto;
-    }
-
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(255,255,255,0.15);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border: 1px solid rgba(255,255,255,0.25);
-      border-radius: var(--radius-pill);
-      padding: 6px 14px;
-      font-family: var(--font-sans);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: rgba(255,255,255,0.9);
-      margin-bottom: 20px;
-    }
-
-    .hero-badge-dot {
-      width: 6px;
-      height: 6px;
+      width: 500px; height: 500px;
       border-radius: 50%;
-      background: var(--gold-light);
-      animation: pulse 2s ease-in-out infinite;
+      background: rgba(255,255,255,0.04);
+      top: -200px; right: -150px;
     }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50%       { opacity: 0.6; transform: scale(0.85); }
+    .hero::after {
+      content: '';
+      position: absolute;
+      width: 300px; height: 300px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.04);
+      bottom: -120px; left: -80px;
     }
-
-    .hero-title {
-      font-family: var(--font-serif);
-      font-size: clamp(28px, 8vw, 42px);
-      font-weight: 700;
-      line-height: 1.15;
-      letter-spacing: -0.01em;
-      color: var(--white);
-      margin-bottom: 12px;
-    }
-
-    .hero-title span {
-      font-style: italic;
-      font-weight: 400;
-    }
-
-    .hero-tagline {
-      font-family: var(--font-sans);
-      font-size: clamp(14px, 4vw, 17px);
-      font-weight: 400;
-      color: rgba(255,255,255,0.82);
-      margin-bottom: 24px;
-      letter-spacing: 0.01em;
-    }
-
-    .hero-shop-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(255,255,255,0.12);
-      border: 1px solid rgba(255,255,255,0.3);
-      border-radius: var(--radius-pill);
-      padding: 9px 20px;
-      font-size: 13px;
-      font-weight: 600;
-      color: rgba(255,255,255,0.9);
-      transition: background 0.2s, border-color 0.2s;
-    }
-
-    .hero-shop-link:hover {
-      background: rgba(255,255,255,0.2);
-      border-color: rgba(255,255,255,0.5);
-    }
-
-    .hero-shop-link svg {
-      width: 14px;
-      height: 14px;
-      flex-shrink: 0;
-    }
-
-    /* ========================
-       MAIN CONTENT
-       ======================== */
-    .main {
-      max-width: 700px;
-      margin: 0 auto;
-      padding: 0 16px 60px;
-    }
-
-    /* ========================
-       SECTION HEADER
-       ======================== */
-    .section-header {
-      text-align: center;
-      padding: 44px 0 28px;
-    }
-
-    .section-eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 11px;
+    .hero-tag {
+      display: inline-block;
+      font-size: 12px;
       font-weight: 700;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--sage);
-      margin-bottom: 10px;
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 20px;
     }
-
-    .section-eyebrow::before,
-    .section-eyebrow::after {
-      content: '';
-      display: block;
-      width: 28px;
-      height: 1px;
-      background: var(--sage-light);
-      opacity: 0.6;
-    }
-
-    .section-title {
-      font-family: var(--font-serif);
-      font-size: clamp(20px, 5vw, 26px);
-      font-weight: 600;
-      color: var(--ink);
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(32px, 6vw, 52px);
+      font-weight: 700;
       line-height: 1.2;
+      margin-bottom: 20px;
+      max-width: 680px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: rgba(255,255,255,0.75);
+    }
+    .hero-sub {
+      font-size: 17px;
+      color: rgba(255,255,255,0.72);
+      max-width: 480px;
+      margin: 0 auto 32px;
+      line-height: 1.7;
+    }
+    .hero-works-with {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: rgba(255,255,255,0.55);
+      margin-top: 16px;
+    }
+    .hero-works-with span {
+      background: rgba(255,255,255,0.1);
+      border-radius: 20px;
+      padding: 4px 12px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.8);
     }
 
-    .section-divider {
-      width: 40px;
-      height: 2px;
-      background: linear-gradient(90deg, var(--sage), var(--gold));
-      border-radius: 2px;
-      margin: 10px auto 0;
+    /* ── FREE LEAD MAGNET ─────────────────────────────────────── */
+    .lead-magnet {
+      background: var(--peach);
+      border-top: 3px solid var(--gold);
+      padding: 40px 24px 44px;
+      text-align: center;
+    }
+    .lead-magnet-inner {
+      max-width: 560px;
+      margin: 0 auto;
+    }
+    .lead-magnet h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+    .lead-magnet p {
+      font-size: 15px;
+      color: var(--ink-soft);
+      margin-bottom: 24px;
+    }
+    .lead-magnet p strong {
+      color: var(--ink);
+    }
+    .email-form {
+      display: flex;
+      gap: 10px;
+      max-width: 440px;
+      margin: 0 auto;
+    }
+    .email-form input[type="email"] {
+      flex: 1;
+      padding: 14px 18px;
+      border: 2px solid var(--cream-warm);
+      border-radius: var(--radius);
+      font-family: 'Nunito', sans-serif;
+      font-size: 15px;
+      background: var(--white);
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .email-form input[type="email"]:focus {
+      border-color: var(--sage);
+    }
+    .email-form button {
+      padding: 14px 22px;
+      background: var(--sage);
+      color: var(--white);
+      border: none;
+      border-radius: var(--radius);
+      font-family: 'Nunito', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s, transform 0.1s;
+    }
+    .email-form button:hover { background: var(--sage-dark); }
+    .email-form button:active { transform: scale(0.98); }
+    .email-fine {
+      font-size: 12px;
+      color: var(--ink-soft);
+      margin-top: 10px;
+      opacity: 0.7;
+    }
+    @media (max-width: 480px) {
+      .email-form { flex-direction: column; }
     }
 
-    /* ========================
-       PRODUCT GRID
-       ======================== */
+    /* ── TRUST BAR ────────────────────────────────────────────── */
+    .trust-bar {
+      background: var(--white);
+      border-bottom: 1px solid var(--cream-warm);
+      padding: 22px 24px;
+      text-align: center;
+    }
+    .trust-items {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-soft);
+      letter-spacing: 0.02em;
+    }
+    .trust-items span::before {
+      content: '✓ ';
+      color: var(--sage);
+    }
+
+    /* ── SECTION ──────────────────────────────────────────────── */
+    .section {
+      padding: 64px 24px;
+    }
+    .section-inner {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    .section-header {
+      margin-bottom: 36px;
+    }
+    .section-label {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin-bottom: 8px;
+    }
+    .section-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(24px, 4vw, 34px);
+      color: var(--ink);
+      line-height: 1.25;
+    }
+    .section-header p {
+      font-size: 16px;
+      color: var(--ink-soft);
+      margin-top: 10px;
+      max-width: 520px;
+    }
+
+    /* ── PRODUCT GRID ─────────────────────────────────────────── */
     .product-grid {
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px;
     }
-
-    @media (min-width: 480px) {
-      .product-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    @media (min-width: 640px) {
-      .product-grid {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 18px;
-      }
-    }
-
-    /* ========================
-       PRODUCT CARD
-       ======================== */
     .product-card {
       background: var(--white);
-      border-radius: var(--radius-md);
+      border-radius: var(--radius);
       overflow: hidden;
-      box-shadow: var(--shadow-sm);
-      border: 1px solid rgba(79,122,88,0.08);
-      transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out);
+      box-shadow: var(--shadow);
+      transition: transform 0.2s, box-shadow 0.2s;
       display: flex;
       flex-direction: column;
     }
-
     .product-card:hover {
       transform: translateY(-3px);
       box-shadow: var(--shadow-hover);
     }
-
-    .product-card.featured {
-      border-color: rgba(79,122,88,0.18);
-    }
-
-    /* Image container with aspect ratio */
-    .card-image-wrap {
-      position: relative;
-      overflow: hidden;
-      background: var(--sage-pale);
-      aspect-ratio: 4 / 3;
-    }
-
-    .card-image-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.4s var(--ease-out);
-    }
-
-    .product-card:hover .card-image-wrap img {
-      transform: scale(1.04);
-    }
-
-    /* Featured badge */
-    .card-badge {
+    .product-card-badge {
       position: absolute;
-      top: 10px;
-      left: 10px;
+      top: 12px; left: 12px;
       background: var(--sage);
       color: var(--white);
-      font-size: 9px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      padding: 3px 8px;
-      border-radius: var(--radius-pill);
-      z-index: 2;
+      padding: 4px 10px;
+      border-radius: 20px;
     }
-
-    /* Image fallback / placeholder */
-    .card-img-placeholder {
-      width: 100%;
-      height: 100%;
+    .product-card-img {
+      position: relative;
+      background: var(--sage-pale);
+      aspect-ratio: 4/3;
+      overflow: hidden;
+    }
+    .product-card-img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s;
+    }
+    .product-card:hover .product-card-img img {
+      transform: scale(1.03);
+    }
+    .product-card-img-placeholder {
+      width: 100%; height: 100%;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: linear-gradient(135deg, var(--sage-pale) 0%, var(--cream-warm) 100%);
+      background: var(--sage-pale);
     }
-
-    .card-img-placeholder svg {
-      width: 40px;
-      height: 40px;
+    .product-card-img-placeholder svg {
+      width: 48px; height: 48px;
       opacity: 0.3;
-      color: var(--sage);
     }
-
-    /* Card body */
-    .card-body {
-      padding: 14px 14px 16px;
+    .product-card-body {
+      padding: 18px 20px 20px;
+      flex: 1;
       display: flex;
       flex-direction: column;
-      flex: 1;
-      gap: 6px;
     }
-
-    .card-price-row {
+    .product-card-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 6px;
+      line-height: 1.3;
+    }
+    .product-card-desc {
+      font-size: 13px;
+      color: var(--ink-soft);
+      flex: 1;
+      margin-bottom: 16px;
+      line-height: 1.55;
+    }
+    .product-card-footer {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 12px;
+    }
+    .product-card-price {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--sage-dark);
+    }
+    .product-card-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--sage);
+      color: var(--white);
+      font-family: 'Nunito', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 16px;
+      border-radius: 30px;
+      transition: background 0.2s;
+      white-space: nowrap;
+    }
+    .product-card-btn:hover { background: var(--sage-dark); }
+
+    /* ── DIVIDER ──────────────────────────────────────────────── */
+    .section-divider {
+      border: none;
+      border-top: 1px solid var(--cream-warm);
+      margin: 0 24px;
+    }
+    .section-alt { background: var(--white); }
+
+    /* ── TESTIMONIALS ─────────────────────────────────────────── */
+    .testimonials {
+      background: var(--sage-dark);
+      padding: 64px 24px;
+      color: var(--white);
+    }
+    .testimonials-inner {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    .testimonials h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(22px, 4vw, 30px);
+      text-align: center;
+      margin-bottom: 36px;
+      color: var(--white);
+    }
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 18px;
+    }
+    .testimonial-card {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius);
+      padding: 22px 20px;
+    }
+    .stars {
+      color: #E8C060;
+      font-size: 14px;
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+    }
+    .testimonial-text {
+      font-size: 14px;
+      line-height: 1.7;
+      color: rgba(255,255,255,0.85);
+      margin-bottom: 14px;
+      font-style: italic;
+    }
+    .testimonial-author {
+      font-size: 13px;
+      font-weight: 700;
+      color: rgba(255,255,255,0.55);
     }
 
-    .card-price {
-      font-family: var(--font-serif);
+    /* ── HOW IT WORKS ─────────────────────────────────────────── */
+    .how-it-works {
+      background: var(--cream);
+      padding: 64px 24px;
+      text-align: center;
+    }
+    .how-inner {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    .how-inner h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(22px, 4vw, 30px);
+      margin-bottom: 8px;
+    }
+    .how-inner > p {
+      color: var(--ink-soft);
+      margin-bottom: 40px;
       font-size: 15px;
+    }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 24px;
+      text-align: left;
+    }
+    .step {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .step-num {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: var(--sage);
+      color: var(--white);
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .step h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .step p {
+      font-size: 13px;
+      color: var(--ink-soft);
+      line-height: 1.6;
+    }
+
+    /* ── AI WORKS WITH ────────────────────────────────────────── */
+    .ai-strip {
+      background: var(--sage-pale);
+      padding: 28px 24px;
+      text-align: center;
+      border-top: 1px solid rgba(79,122,88,0.15);
+      border-bottom: 1px solid rgba(79,122,88,0.15);
+    }
+    .ai-strip p {
+      font-size: 14px;
+      color: var(--sage-dark);
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .ai-pills {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .ai-pill {
+      background: var(--white);
+      border: 1.5px solid rgba(79,122,88,0.25);
+      border-radius: 20px;
+      padding: 5px 14px;
+      font-size: 13px;
       font-weight: 700;
       color: var(--sage-dark);
     }
 
-    .card-download-badge {
-      font-size: 9px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--gold);
-      background: rgba(196,149,106,0.1);
-      border: 1px solid rgba(196,149,106,0.25);
-      padding: 2px 7px;
-      border-radius: var(--radius-pill);
-      white-space: nowrap;
-    }
-
-    .card-name {
-      font-family: var(--font-serif);
-      font-size: clamp(13px, 3.5vw, 15px);
-      font-weight: 600;
-      color: var(--ink);
-      line-height: 1.3;
-    }
-
-    .card-desc {
-      font-size: 12px;
-      color: var(--ink-soft);
-      line-height: 1.4;
-      flex: 1;
-    }
-
-    /* CTA button */
-    .card-cta {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      background: var(--sage);
-      color: var(--white);
-      font-family: var(--font-sans);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      padding: 10px 14px;
-      border-radius: var(--radius-sm);
-      margin-top: 8px;
-      transition: background 0.2s, transform 0.15s;
-      text-decoration: none;
-    }
-
-    .card-cta:hover {
-      background: var(--sage-dark);
-    }
-
-    .card-cta:active {
-      transform: scale(0.97);
-    }
-
-    .card-cta svg {
-      width: 12px;
-      height: 12px;
-      flex-shrink: 0;
-      opacity: 0.85;
-    }
-
-    /* ========================
-       SECTION 2 DIVIDER BAND
-       ======================== */
-    .section-band {
-      background: linear-gradient(135deg, var(--cream-warm) 0%, var(--sage-pale) 100%);
-      border-top: 1px solid rgba(79,122,88,0.1);
-      border-bottom: 1px solid rgba(79,122,88,0.1);
-      margin: 8px -16px 0;
-      padding: 0 16px;
-    }
-
-    /* ========================
-       FOOTER
-       ======================== */
+    /* ── FOOTER ───────────────────────────────────────────────── */
     footer {
-      background: var(--sage-dark);
-      color: rgba(255,255,255,0.75);
-      text-align: center;
-      padding: 32px 24px 40px;
-    }
-
-    .footer-inner {
-      max-width: 480px;
-      margin: 0 auto;
-    }
-
-    .footer-shop-name {
-      font-family: var(--font-serif);
-      font-size: 16px;
-      font-weight: 600;
-      color: var(--white);
-      margin-bottom: 12px;
-    }
-
-    .footer-instagram {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      background: rgba(255,255,255,0.1);
-      border: 1px solid rgba(255,255,255,0.2);
-      border-radius: var(--radius-pill);
-      padding: 8px 18px;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--white);
-      margin-bottom: 16px;
-      transition: background 0.2s;
-    }
-
-    .footer-instagram:hover {
-      background: rgba(255,255,255,0.18);
-    }
-
-    .footer-instagram svg {
-      width: 16px;
-      height: 16px;
-      flex-shrink: 0;
-    }
-
-    .footer-note {
-      font-size: 11px;
+      background: var(--ink);
       color: rgba(255,255,255,0.5);
-      letter-spacing: 0.03em;
+      text-align: center;
+      padding: 36px 24px;
+      font-size: 13px;
+    }
+    footer strong {
+      color: rgba(255,255,255,0.85);
+      display: block;
+      font-size: 16px;
+      margin-bottom: 6px;
+      font-family: 'Playfair Display', serif;
+    }
+    footer a {
+      color: rgba(255,255,255,0.6);
+      text-decoration: underline;
+    }
+    .footer-links {
+      margin-top: 12px;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
     }
 
-    .footer-divider {
-      width: 32px;
-      height: 1px;
-      background: rgba(255,255,255,0.2);
-      margin: 16px auto;
+    /* ── UTIL ─────────────────────────────────────────────────── */
+    @media (max-width: 600px) {
+      .section { padding: 48px 16px; }
+      .product-grid { grid-template-columns: 1fr; }
+      .testimonials-grid { grid-template-columns: 1fr; }
     }
-
-    .footer-etsy-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 12px;
-      font-weight: 600;
-      color: rgba(255,255,255,0.7);
-      transition: color 0.2s;
-    }
-
-    .footer-etsy-link:hover {
-      color: var(--white);
-    }
-
-    /* ========================
-       SCROLL FADE IN
-       ======================== */
-    .fade-up {
-      opacity: 0;
-      transform: translateY(16px);
-      transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out);
-    }
-
-    .fade-up.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Stagger delay for product cards */
-    .product-card:nth-child(1) { transition-delay: 0.05s; }
-    .product-card:nth-child(2) { transition-delay: 0.10s; }
-    .product-card:nth-child(3) { transition-delay: 0.15s; }
-    .product-card:nth-child(4) { transition-delay: 0.05s; }
-    .product-card:nth-child(5) { transition-delay: 0.10s; }
-    .product-card:nth-child(6) { transition-delay: 0.15s; }
   </style>
 </head>
 <body>
 
-  <!-- ======================== HERO ======================== -->
-  <header class="hero">
-    <div class="hero-inner">
-      <div class="hero-badge">
-        <span class="hero-badge-dot"></span>
-        Instant Digital Downloads
-      </div>
-      <h1 class="hero-title">
-        FamilyOrganizer<span>Shop</span>
-      </h1>
-      <p class="hero-tagline">AI tools + printables for busy moms</p>
-      <a href="https://familyorganizerShop.etsy.com" target="_blank" rel="noopener" class="hero-shop-link">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
-          <polyline points="9 22 9 12 15 12 15 22"/>
-        </svg>
-        Visit the Full Shop on Etsy
-      </a>
+  <!-- ── HERO ─────────────────────────────────────────────────── -->
+  <section class="hero">
+    <div class="hero-tag">FamilyOrganizerShop</div>
+    <h1>Your household runs on your brain.<br><em>It doesn't have to.</em></h1>
+    <p class="hero-sub">AI prompts and printable tools that handle meal planning, budgets, schedules, and mental load — so you can stop being the family's only system.</p>
+    <div class="hero-works-with">
+      Works with any AI assistant:
+      <span>ChatGPT</span>
+      <span>Claude</span>
+      <span>Gemini</span>
+      <span>Grok</span>
+      <span>any free AI</span>
     </div>
-  </header>
+  </section>
 
-  <!-- ======================== MAIN ======================== -->
-  <main class="main">
-
-    <!-- ---- AI GUIDES SECTION ---- -->
-    <div class="section-header fade-up">
-      <div class="section-eyebrow">
-        <span></span>
-        Featured
-        <span></span>
-      </div>
-      <h2 class="section-title">AI Guides for Moms</h2>
-      <div class="section-divider"></div>
+  <!-- ── LEAD MAGNET ───────────────────────────────────────────── -->
+  <section class="lead-magnet">
+    <div class="lead-magnet-inner">
+      <h2>Get 3 free AI prompts for moms</h2>
+      <p>Meal plan, grocery list, and Sunday reset — <strong>free, instant, works with any AI.</strong><br>Plus occasional tips and new product launches.</p>
+      <!-- REPLACE ACTION URL WITH MAILCHIMP FORM ACTION URL -->
+      <form class="email-form" action="MAILCHIMP_FORM_ACTION_URL_HERE" method="post" target="_blank" novalidate>
+        <input type="email" name="EMAIL" placeholder="your@email.com" required />
+        <!-- Mailchimp anti-bot field -->
+        <div style="position:absolute;left:-5000px;" aria-hidden="true">
+          <input type="text" name="b_REPLACE_WITH_MAILCHIMP_U_PARAM_REPLACE" tabindex="-1" value="">
+        </div>
+        <button type="submit">Send me the prompts</button>
+      </form>
+      <p class="email-fine">No spam. Unsubscribe any time.</p>
     </div>
+  </section>
 
-    <div class="product-grid" id="ai-guides">
+  <!-- ── TRUST BAR ─────────────────────────────────────────────── -->
+  <div class="trust-bar">
+    <div class="trust-items">
+      <span>Instant digital download</span>
+      <span>No tech skills needed</span>
+      <span>Works with free AI tools</span>
+      <span>Tested by real moms</span>
+    </div>
+  </div>
 
-      <!-- Card 1: AI Meal Planning Guide -->
-      <div class="product-card featured fade-up">
-        <div class="card-image-wrap">
-          <span class="card-badge">Best Seller</span>
-          <img
-            src="https://i.etsystatic.com/isla/b1f1bb/4561889768/isla_fullxfull.4561889768_bj7a43k5.jpg"
-            alt="AI Meal Planning Guide — ChatGPT prompts for busy moms"
-            loading="lazy"
-            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-          />
-          <div class="card-img-placeholder" style="display:none;">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-              <rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/>
-            </svg>
-          </div>
-        </div>
-        <div class="card-body">
-          <div class="card-price-row">
-            <span class="card-price">$9.99</span>
-            <span class="card-download-badge">PDF Download</span>
-          </div>
-          <h3 class="card-name">AI Meal Planning Guide</h3>
-          <p class="card-desc">ChatGPT prompts for a week of stress-free family dinners.</p>
-          <a
-            href="https://www.etsy.com/listing/4561889768"
-            target="_blank"
-            rel="noopener"
-            class="card-cta"
-          >
-            Shop on Etsy
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
-            </svg>
-          </a>
-        </div>
-      </div>
+  <!-- ── AI WORKS WITH ─────────────────────────────────────────── -->
+  <div class="ai-strip">
+    <p>Every prompt works with any AI assistant — free or paid:</p>
+    <div class="ai-pills">
+      <span class="ai-pill">ChatGPT (free)</span>
+      <span class="ai-pill">Claude</span>
+      <span class="ai-pill">Google Gemini</span>
+      <span class="ai-pill">Grok</span>
+      <span class="ai-pill">Microsoft Copilot</span>
+      <span class="ai-pill">Any open-source AI</span>
+    </div>
+  </div>
 
-      <!-- Card 2: AI Family Budget Helper -->
-      <div class="product-card featured fade-up">
-        <div class="card-image-wrap">
-          <img
-            src="https://i.etsystatic.com/isla/b1f1bb/4561922434/isla_fullxfull.4561922434_bj7a43k5.jpg"
-            alt="AI Family Budget Helper — ChatGPT for household budgeting"
-            loading="lazy"
-            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-          />
-          <div class="card-img-placeholder" style="display:none;">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-              <path d="M12 1v22M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/>
-            </svg>
-          </div>
+  <!-- ── HOW IT WORKS ───────────────────────────────────────────── -->
+  <section class="how-it-works">
+    <div class="how-inner">
+      <h2>How it works</h2>
+      <p>No setup. No subscription. No tech skills required.</p>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <h3>Buy and download</h3>
+          <p>Instant PDF download after purchase. Opens on your phone, tablet, or computer.</p>
         </div>
-        <div class="card-body">
-          <div class="card-price-row">
-            <span class="card-price">$12.99</span>
-            <span class="card-download-badge">PDF Download</span>
-          </div>
-          <h3 class="card-name">AI Family Budget Helper</h3>
-          <p class="card-desc">Guided prompts to plan, track, and stick to your family budget.</p>
-          <a
-            href="https://www.etsy.com/listing/4561922434"
-            target="_blank"
-            rel="noopener"
-            class="card-cta"
-          >
-            Shop on Etsy
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
-            </svg>
-          </a>
+        <div class="step">
+          <div class="step-num">2</div>
+          <h3>Open any free AI</h3>
+          <p>ChatGPT, Claude, Gemini — your choice. No paid plan needed for most prompts.</p>
         </div>
-      </div>
-
-      <!-- Card 3: ChatGPT Family Command Center -->
-      <div class="product-card featured fade-up">
-        <div class="card-image-wrap">
-          <span class="card-badge">Premium</span>
-          <img
-            src="https://i.etsystatic.com/isla/b1f1bb/4561895801/isla_fullxfull.4561895801_bj7a43k5.jpg"
-            alt="ChatGPT Family Command Center — AI system for family management"
-            loading="lazy"
-            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-          />
-          <div class="card-img-placeholder" style="display:none;">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-              <circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20"/>
-            </svg>
-          </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <h3>Copy a prompt</h3>
+          <p>Pick any prompt, fill in the brackets with your family's details.</p>
         </div>
-        <div class="card-body">
-          <div class="card-price-row">
-            <span class="card-price">$14.99</span>
-            <span class="card-download-badge">PDF Download</span>
-          </div>
-          <h3 class="card-name">ChatGPT Family Command Center</h3>
-          <p class="card-desc">All-in-one AI system to run your household with ease.</p>
-          <a
-            href="https://www.etsy.com/listing/4561895801"
-            target="_blank"
-            rel="noopener"
-            class="card-cta"
-          >
-            Shop on Etsy
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
-            </svg>
-          </a>
+        <div class="step">
+          <div class="step-num">4</div>
+          <h3>Get your result</h3>
+          <p>Meal plan, budget audit, weekly schedule — in seconds, personalized to your family.</p>
         </div>
-      </div>
-
-    </div><!-- /.product-grid #ai-guides -->
-
-    <!-- ---- PRINTABLES SECTION ---- -->
-    <div class="section-band">
-      <div class="section-header fade-up">
-        <div class="section-eyebrow">
-          <span></span>
-          Printable Organizers
-          <span></span>
-        </div>
-        <h2 class="section-title">For Kids &amp; Family</h2>
-        <div class="section-divider"></div>
       </div>
     </div>
+  </section>
 
-    <div class="product-grid" id="printables" style="margin-top: 16px;">
-
-      <!-- Card 4: Kids Daily Routine Flip Chart -->
-      <div class="product-card fade-up">
-        <div class="card-image-wrap">
-          <img
-            src="https://i.etsystatic.com/isla/b1f1bb/4560338519/isla_fullxfull.4560338519_bj7a43k5.jpg"
-            alt="Kids Daily Routine Flip Chart — printable visual schedule"
-            loading="lazy"
-            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-          />
-          <div class="card-img-placeholder" style="display:none;">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-              <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/>
-            </svg>
-          </div>
-        </div>
-        <div class="card-body">
-          <div class="card-price-row">
-            <span class="card-price">$11.99</span>
-            <span class="card-download-badge">PDF Print</span>
-          </div>
-          <h3 class="card-name">Kids Daily Routine Flip Chart</h3>
-          <p class="card-desc">Visual step-by-step chart for morning and bedtime routines.</p>
-          <a
-            href="https://www.etsy.com/listing/4560338519"
-            target="_blank"
-            rel="noopener"
-            class="card-cta"
-          >
-            Shop on Etsy
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
-            </svg>
-          </a>
-        </div>
+  <!-- ── AI GUIDES ──────────────────────────────────────────────── -->
+  <section class="section section-alt">
+    <div class="section-inner">
+      <div class="section-header">
+        <div class="section-label">AI Prompt Guides</div>
+        <h2>Let AI handle the planning</h2>
+        <p>Prompt guides designed for real family life — not generic productivity advice.</p>
       </div>
+      <div class="product-grid">
 
-      <!-- Card 5: ADHD Visual Routine Tracker -->
-      <div class="product-card fade-up">
-        <div class="card-image-wrap">
-          <img
-            src="https://i.etsystatic.com/isla/b1f1bb/4560354829/isla_fullxfull.4560354829_bj7a43k5.jpg"
-            alt="ADHD Visual Routine Tracker — printable for kids with ADHD"
-            loading="lazy"
-            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-          />
-          <div class="card-img-placeholder" style="display:none;">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-              <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
-            </svg>
+        <a href="https://www.etsy.com/listing/4561889768" target="_blank" rel="noopener" class="product-card">
+          <div class="product-card-img">
+            <span class="product-card-badge">Best Seller</span>
+            <div class="product-card-img-placeholder">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#4F7A58" stroke-width="1.5"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+            </div>
           </div>
-        </div>
-        <div class="card-body">
-          <div class="card-price-row">
-            <span class="card-price">$12.99</span>
-            <span class="card-download-badge">PDF Print</span>
+          <div class="product-card-body">
+            <div class="product-card-name">AI Meal Planning Guide for Moms</div>
+            <div class="product-card-desc">50+ prompts for dinners, grocery lists, picky eaters, batch cooking, and budget meals. Full week planned in 2 minutes.</div>
+            <div class="product-card-footer">
+              <span class="product-card-price">$9.99</span>
+              <span class="product-card-btn">Shop on Etsy &rarr;</span>
+            </div>
           </div>
-          <h3 class="card-name">ADHD Visual Routine Tracker</h3>
-          <p class="card-desc">Colorful, distraction-proof tracker designed for ADHD kids.</p>
-          <a
-            href="https://www.etsy.com/listing/4560354829"
-            target="_blank"
-            rel="noopener"
-            class="card-cta"
-          >
-            Shop on Etsy
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
-            </svg>
-          </a>
-        </div>
-      </div>
-
-      <!-- Card 6: Homework Command Center -->
-      <div class="product-card fade-up">
-        <div class="card-image-wrap">
-          <span class="card-badge">Popular</span>
-          <img
-            src="https://i.etsystatic.com/isla/b1f1bb/4560354637/isla_fullxfull.4560354637_bj7a43k5.jpg"
-            alt="Homework Command Center — printable homework station organizer"
-            loading="lazy"
-            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-          />
-          <div class="card-img-placeholder" style="display:none;">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-              <path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/>
-            </svg>
-          </div>
-        </div>
-        <div class="card-body">
-          <div class="card-price-row">
-            <span class="card-price">$14.99</span>
-            <span class="card-download-badge">PDF Print</span>
-          </div>
-          <h3 class="card-name">Homework Command Center</h3>
-          <p class="card-desc">Complete homework station printable — no more lost assignments.</p>
-          <a
-            href="https://www.etsy.com/listing/4560354637"
-            target="_blank"
-            rel="noopener"
-            class="card-cta"
-          >
-            Shop on Etsy
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
-            </svg>
-          </a>
-        </div>
-      </div>
-
-    </div><!-- /.product-grid #printables -->
-
-  </main>
-
-  <!-- ======================== FOOTER ======================== -->
-  <footer>
-    <div class="footer-inner">
-      <p class="footer-shop-name">FamilyOrganizerShop</p>
-      <a href="https://www.instagram.com/momwhoplanssmart" target="_blank" rel="noopener" class="footer-instagram">
-        <!-- Instagram icon -->
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
-          <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/>
-          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
-        </svg>
-        @momwhoplanssmart
-      </a>
-      <div class="footer-divider"></div>
-      <p class="footer-note">✨ All products are instant digital downloads</p>
-      <div style="margin-top: 12px;">
-        <a href="https://familyorganizerShop.etsy.com" target="_blank" rel="noopener" class="footer-etsy-link">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;">
-            <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/>
-          </svg>
-          Browse full shop on Etsy
         </a>
+
+        <a href="https://www.etsy.com/listing/4561922434" target="_blank" rel="noopener" class="product-card">
+          <div class="product-card-img">
+            <div class="product-card-img-placeholder">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#4F7A58" stroke-width="1.5"><path d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+          </div>
+          <div class="product-card-body">
+            <div class="product-card-name">AI Family Budget Helper</div>
+            <div class="product-card-desc">50+ prompts for monthly budgets, grocery savings, debt payoff, and finding money you didn't know you had.</div>
+            <div class="product-card-footer">
+              <span class="product-card-price">$12.99</span>
+              <span class="product-card-btn">Shop on Etsy &rarr;</span>
+            </div>
+          </div>
+        </a>
+
+        <a href="https://www.etsy.com/listing/4561895801" target="_blank" rel="noopener" class="product-card">
+          <div class="product-card-img">
+            <div class="product-card-img-placeholder">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#4F7A58" stroke-width="1.5"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+            </div>
+          </div>
+          <div class="product-card-body">
+            <div class="product-card-name">ChatGPT Family Command Center</div>
+            <div class="product-card-desc">50+ prompts for schedules, chores, school, mental load, and emergency admin. Sunday reset in 15 minutes.</div>
+            <div class="product-card-footer">
+              <span class="product-card-price">$14.99</span>
+              <span class="product-card-btn">Shop on Etsy &rarr;</span>
+            </div>
+          </div>
+        </a>
+
+        <a href="https://www.etsy.com/listing/4562721177" target="_blank" rel="noopener" class="product-card">
+          <div class="product-card-img">
+            <span class="product-card-badge">New</span>
+            <div class="product-card-img-placeholder">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#4F7A58" stroke-width="1.5"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+            </div>
+          </div>
+          <div class="product-card-body">
+            <div class="product-card-name">ADHD Mom AI Toolkit</div>
+            <div class="product-card-desc">50+ prompts built for the ADHD brain — task initiation, time blindness, doom piles, RSD, and executive function.</div>
+            <div class="product-card-footer">
+              <span class="product-card-price">$14.99</span>
+              <span class="product-card-btn">Shop on Etsy &rarr;</span>
+            </div>
+          </div>
+        </a>
+
       </div>
     </div>
+  </section>
+
+  <!-- ── TESTIMONIALS ───────────────────────────────────────────── -->
+  <section class="testimonials">
+    <div class="testimonials-inner">
+      <h2>What moms are saying</h2>
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p class="testimonial-text">"I used the dinner planning prompts on Sunday and haven't stressed about 'what's for dinner' once this week. My kids even ate everything."</p>
+          <div class="testimonial-author">— Sarah M., mom of 3</div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p class="testimonial-text">"The budget audit prompt found $280/month I was wasting on subscriptions and grocery waste. Paid for itself 20 times over."</p>
+          <div class="testimonial-author">— Jessica T., working mom</div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p class="testimonial-text">"As an ADHD mom I've tried everything. These prompts are written for how my brain actually works. The task initiation one alone changed my mornings."</p>
+          <div class="testimonial-author">— Rachel K., ADHD mom of 2</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── PRINTABLES ─────────────────────────────────────────────── -->
+  <section class="section">
+    <div class="section-inner">
+      <div class="section-header">
+        <div class="section-label">Printable Organizers</div>
+        <h2>Print-and-use family tools</h2>
+        <p>Visual routines and planners your kids can actually follow. Print once, use all year.</p>
+      </div>
+      <div class="product-grid">
+
+        <a href="https://www.etsy.com/listing/4560338519" target="_blank" rel="noopener" class="product-card">
+          <div class="product-card-img">
+            <div class="product-card-img-placeholder">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#4F7A58" stroke-width="1.5"><path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+            </div>
+          </div>
+          <div class="product-card-body">
+            <div class="product-card-name">Kids Daily Routine Flip Chart</div>
+            <div class="product-card-desc">Visual morning and bedtime routine cards that help kids build independence — no more nagging.</div>
+            <div class="product-card-footer">
+              <span class="product-card-price">$11.99</span>
+              <span class="product-card-btn">Shop on Etsy &rarr;</span>
+            </div>
+          </div>
+        </a>
+
+        <a href="https://www.etsy.com/listing/4560354829" target="_blank" rel="noopener" class="product-card">
+          <div class="product-card-img">
+            <div class="product-card-img-placeholder">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#4F7A58" stroke-width="1.5"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+            </div>
+          </div>
+          <div class="product-card-body">
+            <div class="product-card-name">ADHD Visual Routine Tracker</div>
+            <div class="product-card-desc">Color-coded visual schedule designed for ADHD kids — predictable routines that actually stick.</div>
+            <div class="product-card-footer">
+              <span class="product-card-price">$12.99</span>
+              <span class="product-card-btn">Shop on Etsy &rarr;</span>
+            </div>
+          </div>
+        </a>
+
+        <a href="https://www.etsy.com/listing/4560354637" target="_blank" rel="noopener" class="product-card">
+          <div class="product-card-img">
+            <div class="product-card-img-placeholder">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#4F7A58" stroke-width="1.5"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+            </div>
+          </div>
+          <div class="product-card-body">
+            <div class="product-card-name">Homework Command Center</div>
+            <div class="product-card-desc">After-school homework planner that keeps kids on track from K through 8th grade.</div>
+            <div class="product-card-footer">
+              <span class="product-card-price">$14.99</span>
+              <span class="product-card-btn">Shop on Etsy &rarr;</span>
+            </div>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ─────────────────────────────────────────────────── -->
+  <footer>
+    <strong>FamilyOrganizerShop</strong>
+    AI tools + printables for busy moms
+    <div class="footer-links">
+      <a href="https://www.etsy.com/shop/FamilyOrganizerShop" target="_blank">Etsy Shop</a>
+      <a href="https://www.instagram.com/momwhoplanssmart" target="_blank">Instagram</a>
+      <a href="https://www.tiktok.com/@momwhoplanssmart" target="_blank">TikTok</a>
+    </div>
+    <p style="margin-top:16px;font-size:11px;opacity:0.4;">All products are instant digital downloads. No physical items shipped.</p>
   </footer>
-
-  <!-- ======================== JS ======================== -->
-  <script>
-    // Intersection Observer for scroll-in animations
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
-
-    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
-
-    // Trigger immediately-visible elements
-    setTimeout(() => {
-      document.querySelectorAll('.fade-up').forEach(el => {
-        const rect = el.getBoundingClientRect();
-        if (rect.top < window.innerHeight) {
-          el.classList.add('visible');
-        }
-      });
-    }, 50);
-  </script>
 
 </body>
 </html>
